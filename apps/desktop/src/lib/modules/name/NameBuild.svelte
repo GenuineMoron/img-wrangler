@@ -54,12 +54,7 @@
     const set = (change: Partial<Extract<Piece, { kind: 'token' }>>) => () => { Object.assign(p, change); commit(); };
     const lines: MenuLine[] =
       p.key === 'n' ? ['1, 2, 3', '01, 02, 03', '001, 002, 003', '0001, 0002', '00001, 00002'].map((t, d) => ({ text: t, checked: Math.max(1, p.pad) === d + 1, action: set({ pad: d + 1 }) }))
-      : p.key === 'name' ? [
-          { text: 'As it is', checked: !p.filter, action: set({ filter: null }) },
-          { text: 'Lower case with dashes', checked: p.filter === 'slug', action: set({ filter: 'slug' }) },
-          { text: 'lower case', checked: p.filter === 'lower', action: set({ filter: 'lower' }) },
-          { text: 'UPPER CASE', checked: p.filter === 'upper', action: set({ filter: 'upper' }) },
-        ]
+      // Letter case is set for the whole name, under the screen, so a block doesn't offer it.
       : p.key === 'date' || p.key === 'taken' ? [
           { text: 'The file’s date', checked: p.key === 'date', action: set({ key: 'date' }) },
           { text: 'The date the photo was taken', checked: p.key === 'taken', action: set({ key: 'taken' }) },

@@ -4,10 +4,6 @@ import type { OnConflict } from "./OnConflict";
 
 export type Destination = { mode: DestinationMode, 
 /**
- * Used by `beside`.
- */
-suffix: string, 
-/**
  * Folder name for `subfolder`; path for `folder`.
  */
 folder: string | null, on_conflict: OnConflict, 

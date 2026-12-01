@@ -331,7 +331,7 @@ pub struct Rename {
     /// Filters: {name|slug} {name|lower} {name|upper} {name|title}.
     pub pattern: String,
     pub case: Case,
-    /// Applied to the original name in `replace` mode, and before the pattern in `pattern` mode.
+    /// Find and replace rules, for `replace` mode.
     pub replace: Vec<Replacement>,
     pub start: u32,
     pub step: u32,
@@ -358,7 +358,8 @@ pub struct Metadata {
 #[cfg_attr(feature = "ts", derive(ts_rs::TS), ts(export))]
 #[serde(rename_all = "snake_case")]
 pub enum DestinationMode {
-    /// New files next to the originals, with a suffix.
+    /// New files next to the originals. One that would land on its own original counts as a
+    /// name already taken, so it never writes over it (that's `Replace`).
     Beside,
     /// A folder created next to each original.
     #[default]
@@ -385,8 +386,6 @@ pub enum OnConflict {
 #[serde(default)]
 pub struct Destination {
     pub mode: DestinationMode,
-    /// Used by `beside`.
-    pub suffix: String,
     /// Folder name for `subfolder`; path for `folder`.
     pub folder: Option<String>,
     pub on_conflict: OnConflict,
@@ -396,7 +395,7 @@ pub struct Destination {
 
 impl Default for Destination {
     fn default() -> Self {
-        Self { mode: DestinationMode::Subfolder, suffix: "-web".into(), folder: Some("Wrangled".into()), on_conflict: OnConflict::Number, keep_dates: false }
+        Self { mode: DestinationMode::Subfolder, folder: Some("Wrangled".into()), on_conflict: OnConflict::Number, keep_dates: false }
     }
 }
 

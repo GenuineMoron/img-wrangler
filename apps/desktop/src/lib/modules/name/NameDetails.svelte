@@ -41,10 +41,10 @@
     <Switch plate label="Find as a pattern" on={r.replace[0].regex} onchange={on => (r.replace[0].regex = on)} />
     <p class="note">A pattern is a regular expression, like IMG_(\d+).</p>
   {/if}
-  {#if r.mode === 'pattern' || r.mode === 'replace'}
-    <!-- In Replace, the first find and replace is typed on the Name screen. These come after it. -->
-    {@const from = r.mode === 'replace' ? 1 : 0}
-    <Row label={from ? 'Then replace' : 'Replace'} wide note={r.mode === 'pattern' ? 'Changes made to the original name before the name block uses it.' : undefined}>
+  {#if r.mode === 'replace'}
+    <!-- The first find and replace is typed on the Name screen. These come after it. -->
+    {@const from = 1}
+    <Row label="Then replace" wide>
       <div class="rules">
         {#each r.replace as rule, i (i)}
           {#if i >= from}

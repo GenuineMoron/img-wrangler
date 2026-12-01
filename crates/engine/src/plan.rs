@@ -133,20 +133,23 @@ pub fn build(sources: &[SourceFile], recipe: &Recipe, cx: &PlanCx) -> Plan {
                 base.join(src.rel.parent().unwrap_or(Path::new(""))).join(&file_name)
             }
         };
-        if d.mode == DestinationMode::Beside && output == src.path {
-            output = output.with_file_name(format!("{name}{}.{}", d.suffix, format.extension()));
-        }
+        // Beside the originals, an output on its own original is a clash like any other. It's
+        // numbered or skipped, never written over: writing over originals is what Replace is for.
+        let onto_own = d.mode == DestinationMode::Beside && output == src.path;
         let in_place = d.mode == DestinationMode::Replace && output == src.path;
 
         // Clashes: with another output of this batch, or with a file already there that
         // isn't this item's own source.
         let mut renamed_for_clash = false;
         let mut skip = None;
-        let clash = |p: &Path, taken: &HashMap<PathBuf, u32>| taken.contains_key(p) || (p != src.path && (cx.exists)(p) && !(d.mode == DestinationMode::Replace && sources_set.contains(p)));
+        let clash = |p: &Path, taken: &HashMap<PathBuf, u32>| {
+            taken.contains_key(p) || (p == src.path && onto_own) || (p != src.path && (cx.exists)(p) && !(d.mode == DestinationMode::Replace && sources_set.contains(p)))
+        };
         if clash(&output, &taken_paths) {
             clashes += 1;
             match d.on_conflict {
-                OnConflict::Number => {
+                OnConflict::Overwrite if !onto_own => {}
+                OnConflict::Number | OnConflict::Overwrite => {
                     let mut n = 2;
                     while clash(&with_suffix(&output, n), &taken_paths) {
                         n += 1;
@@ -155,7 +158,6 @@ pub fn build(sources: &[SourceFile], recipe: &Recipe, cx: &PlanCx) -> Plan {
                     renamed_for_clash = true;
                 }
                 OnConflict::Skip => skip = Some(format!("{} already exists", output.file_name().and_then(|s| s.to_str()).unwrap_or(""))),
-                OnConflict::Overwrite => {}
             }
         }
         taken_paths.insert(output.clone(), id);
@@ -206,6 +208,18 @@ mod tests {
         assert_eq!(plan.items[1].output, d.path().join("Wrangled/shop-02.webp"));
         assert_eq!(plan.items[0].planned.unwrap().dims, Dims::new(300, 200));
         assert_eq!(plan.items[0].action, Action::Process);
+    }
+
+    #[test]
+    fn beside_never_writes_over_the_original() {
+        let d = tempfile::tempdir().unwrap();
+        let src = sources(d.path(), &["a.jpg"]);
+        let beside = |on_conflict| Recipe { destination: Destination { mode: DestinationMode::Beside, on_conflict, ..Destination::default() }, ..Recipe::default() };
+        let numbered = build(&src, &beside(OnConflict::Number), &cx());
+        assert_eq!(numbered.items[0].output.file_name().unwrap(), "a-2.jpg");
+        assert_eq!(build(&src, &beside(OnConflict::Overwrite), &cx()).items[0].output.file_name().unwrap(), "a-2.jpg", "Overwrite means other files, never the original");
+        assert!(matches!(build(&src, &beside(OnConflict::Skip), &cx()).items[0].action, Action::Skip { .. }));
+        assert!(!numbered.items[0].in_place);
     }
 
     #[test]

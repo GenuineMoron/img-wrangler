@@ -10,7 +10,7 @@ export type Rename = { mode: RenameMode,
  */
 pattern: string, case: Case, 
 /**
- * Applied to the original name in `replace` mode, and before the pattern in `pattern` mode.
+ * Find and replace rules, for `replace` mode.
  */
 replace: Array<Replacement>, start: number, step: number, 
 /**

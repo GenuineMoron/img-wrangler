@@ -127,13 +127,14 @@ function listName(text: string, stem: string, index: number): string | null {
 
 function renderName(r: Recipe, s: Sample, index: number, dims: Dims, fmt: Format): string {
   const stem = s.name.replace(/\.[^.]+$/, '');
-  let base = stem;
-  for (const x of r.rename.replace) if (x.find) base = base.split(x.find).join(x.with);
+  // Find and replace only applies when replacing. Building and lists use the name as it was.
+  let replaced = stem;
+  for (const x of r.rename.replace) if (x.find) replaced = replaced.split(x.find).join(x.with);
   const listed = r.rename.mode === 'list' ? listName(r.rename.list, stem, index) : null;
-  let name = r.rename.mode === 'keep' ? stem : r.rename.mode === 'replace' ? base : r.rename.mode === 'list' && listed == null ? stem
+  let name = r.rename.mode === 'keep' ? stem : r.rename.mode === 'replace' ? replaced : r.rename.mode === 'list' && listed == null ? stem
     : (listed ?? r.rename.pattern).replace(/\{(\w+)(?::(0+))?(?:\|(\w+))?\}/g, (m, tok: string, pad?: string, filter?: string) => {
       const n = r.rename.start + index * Math.max(1, r.rename.step);
-      const v = { name: base, n: pad ? String(n).padStart(pad.length, '0') : String(n), w: String(dims.w), h: String(dims.h), date: '2026-11-17', taken: '2026-10-02', folder: 'spring-catalogue', ext: ext(fmt) }[tok];
+      const v = { name: stem, n: pad ? String(n).padStart(pad.length, '0') : String(n), w: String(dims.w), h: String(dims.h), date: '2026-11-17', taken: '2026-10-02', folder: 'spring-catalogue', ext: ext(fmt) }[tok];
       if (v == null) return m;
       return filter === 'slug' ? slug(v) : filter === 'lower' ? v.toLowerCase() : filter === 'upper' ? v.toUpperCase() : v;
     });
@@ -150,10 +151,9 @@ function plan(r: Recipe): Plan {
     const d = r.destination;
     const dir = d.mode === 'subfolder' ? `${HOME}/${d.folder || 'Wrangled'}` : d.mode === 'folder' ? (d.folder || '~/Desktop/Wrangled') : HOME;
     let name = renderName(r, s, id, dims, fmt);
-    if (d.mode === 'beside' && `${name}.${ext(fmt)}` === s.name) name += d.suffix;
     let output = `${dir}/${name}.${ext(fmt)}`;
     let clash = false;
-    for (let n = 2; taken.has(output) || (d.mode !== 'replace' && SAMPLES.some(x => `${HOME}/${x.name}` === output && output !== src.path)); n++) {
+    for (let n = 2; taken.has(output) || (d.mode !== 'replace' && SAMPLES.some(x => `${HOME}/${x.name}` === output && (output !== src.path || d.mode === 'beside'))); n++) {
       output = `${dir}/${name}-${n}.${ext(fmt)}`;
       clash = true;
     }

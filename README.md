@@ -40,7 +40,7 @@ It all happens on your computer. No accounts, no uploads, no telemetry.
 | | |
 |---|---|
 | Resize and reshape | A long side like 2048 (or the short side, width or height), or full size, and bigger than the original if you switch enlarging on. Keep each photo's shape, or make them all 1:1, 4:5, 3:2, 16:9, any ratio you type or exact pixels, by cropping, padding onto a backdrop or fitting inside. Empty background can be trimmed first. |
-| Compress | Choose a look (small, balanced, high or pristine) instead of an encoder number. Each aims at a measured visual score ([SSIMULACRA 2](https://github.com/cloudinary/ssimulacra2)), and Wrangler finds the setting that reaches it for every image. Add a size limit if a platform has one. |
+| Compress | Choose a look (small, balanced, high or pristine) instead of an encoder number. Each aims at a measured visual score ([SSIMULACRA 2](https://github.com/cloudinary/ssimulacra2)), and Wrangler finds the setting that reaches it for every image. Add a size limit in KB or MB if a platform has one. |
 | Convert | Reads 14 formats, HEIC, AVIF and JPEG XL included. Writes JPEG (MozJPEG), PNG (oxipng), WebP, AVIF, GIF, TIFF, BMP, ICO, QOI, TGA and PNM. Or keeps each file's own format, or picks WebP or PNG per image. |
 | Rename | Names built from pieces you drag into order: the old name, a number, a date, the size, the folder, your own text. Or find and replace, or old and new names pasted from a spreadsheet. Clashes get numbered rather than overwritten. |
 | Watermark | A logo in the same place on every image, sized to each one so portraits and landscapes match. |
@@ -52,19 +52,19 @@ It all happens on your computer. No accounts, no uploads, no telemetry.
 
 ### The window
 
-Drop files or folders anywhere on it. The four screens along the bottom are the everyday controls, and each screen is the control itself: drag the corner of the size frame, drag the red line to set a size limit, pick the format from the list, build a name from blocks. The row of keys above them holds the other steps: which files to take, rotate, sharpen, watermark, metadata. Every setting has one home, and the rest of a control's settings open right above it.
+Drop files or folders anywhere on it. The four screens along the bottom are the controls themselves: drag the corner of the size frame, drag the red line to set a size limit, pick a format from the list, build names from blocks. The keys above them hold the other steps, from which files to take to what metadata to keep. Every setting has one home, and anything more opens right above it.
 
-Three kinds of control, and each looks like what it is. A key does something when you press it. A switch is on or off. A selector picks one of several.
+A key does something when you press it. A switch is on or off. A selector picks one of several. Nothing pretends to be anything else.
 
-Arrow through the images and each preview shows at once: a draft of the framing first, then the exact result with its real file size a moment later. The next image's preview is already being made while you look at this one. Right-click an image to open it, show it in its folder, compare before and after, or run the recipe on just that one.
+Arrow through the images and each preview shows at once, a quick draft first, then the exact result with its real file size. Right-click an image to open it, find it in its folder, compare before and after, or run the recipe on just that one.
 
 ### Right-click
 
-<img src=".github/assets/right-click.svg" width="1200" alt="Eight photos selected in a file manager. Right-click, Wrangler, Web ready. A small Wrangler window runs the recipe: 135 KB to 57 KB, with Undo, Show and Open." />
+<img src=".github/assets/right-click.svg" width="1200" alt="Eight photos selected in a file manager. Right-click, Wrangler, Compress for web. A small Wrangler window runs the recipe: 135 KB to 57 KB, 58 percent smaller, with Undo, Show and Open." />
 
 Wrangler puts itself in the right-click menu of Finder, Explorer, Dolphin, Files (Nautilus), Nemo, Thunar, Caja, PCManFM and Luciole the first time it runs. Pick a recipe there and a small window runs it straight away, shows what was saved, and keeps Undo one press away. "Open in Wrangler…" loads the selection into the main window instead. The menu offers the recipes you have switched on, and Settings takes the menus out again. From a terminal it's `img-wrangler integrate install`.
 
-In Finder it's a "Wrangler" entry in the menu itself, from a small Finder extension inside the app. If macOS won't load the extension, the recipes go under Finder's Quick Actions instead.
+In Finder it's a "Wrangler" entry in the menu itself, on every drive, NAS included. macOS has a habit of putting Wrangler's icon next to those drives in the sidebar, as it does for every app with a Finder menu. If macOS won't load the extension at all, the recipes go under Quick Actions instead.
 
 ### The menu bar
 
@@ -140,7 +140,7 @@ On Linux the app also needs WebKitGTK and a few friends, listed in the [Tauri pr
 
 The image work is a Rust engine (`crates/engine`): decoding, resizing, trimming, encoding, naming, the plan, the run and the undo journal. The command line tool and the desktop app are two thin front doors onto it. The app is [Tauri](https://tauri.app) with a [Svelte](https://svelte.dev) interface, drawn from one design system in `design/system`.
 
-It's built to feel instant. Previews come as a quick draft and then the exact result, worked out ahead for the next image. Big batches skip deep reactivity, and progress is drawn once a frame. The case textures are baked into plain images rather than blended on every repaint, and on a computer drawing without a graphics card Wrangler measures that and turns the soft shadows and glows down by itself. `pnpm selftest` drives the real app through the everyday steps and times them, and checks every screen for cut-off or overlapping controls at three window sizes. CI runs the same checks in Chromium and WebKit on every push.
+It's built to feel instant. Previews come as a quick draft and then the exact result, worked out ahead for the next image. The case textures are baked into plain images rather than blended on every repaint, and on a computer without a graphics card Wrangler notices and turns the shadows and glows down by itself. `pnpm selftest` drives the real app through the everyday steps and times them, checks every screen for cut-off or overlapping controls, then presses, drags and types its way through the controls to make sure they do what they say. CI runs it in Chromium and WebKit on every push.
 
 Every feature is a module, with an engine half and an interface half, each listed in one registry. Adding a step like the watermark took one Rust file, one interface folder and a line or two in each registry. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) is the map and [docs/MODULES.md](docs/MODULES.md) walks through adding a feature. [DESIGN.md](DESIGN.md) covers how it looks and why.
 

@@ -106,7 +106,7 @@ function hero() {
   b.push(`<g transform="translate(190 328)"><rect y="3" width="250" height="50" rx="11" fill="#b33a0b"/><g class="run"><rect width="250" height="50" rx="11" fill="url(#run)"/><rect width="250" height="50" rx="11" fill="#fff" filter="url(#grain)" opacity=".18"/><text x="125" y="32" class="hg" font-size="17" font-weight="800" letter-spacing="1.2" fill="#fff" text-anchor="middle">RUN</text></g></g>`);
 
   const sw = 538, sh = 316, inner = [];
-  inner.push(`<text x="16" y="26" class="dm" font-size="12" fill="${C.screen2}">~/Pictures/<tspan fill="${C.screen1}">to-sort</tspan> · ${N} · ${size(totalIn)}</text><text x="${sw - 16}" y="26" class="dm" font-size="12" fill="${C.screen1}" text-anchor="end">WEB READY</text><rect y="38" width="${sw}" height="1" fill="#242424"/>`);
+  inner.push(`<text x="16" y="26" class="dm" font-size="12" fill="${C.screen2}">~/Pictures/<tspan fill="${C.screen1}">to-sort</tspan> · ${N} · ${size(totalIn)}</text><text x="${sw - 16}" y="26" class="dm" font-size="12" fill="${C.screen1}" text-anchor="end">COMPRESS FOR WEB</text><rect y="38" width="${sw}" height="1" fill="#242424"/>`);
   files.forEach((_, i) => {
     const cx = 16 + (i % 3) * 60, cy = 52 + Math.floor(i / 3) * 60;
     inner.push(`<image x="${cx}" y="${cy}" width="52" height="52" href="${thumb(i)}"/>`);
@@ -145,7 +145,7 @@ function hero() {
 function rightClick() {
   const W = 1200, H = 380, T = 10;
   const css = [], b = [kase(W, H)];
-  b.push(label(56, 52, 'FROM THE FILE MANAGER  ·  FINDER, EXPLORER, DOLPHIN, FILES, NEMO, THUNAR'));
+  b.push(label(56, 52, 'FROM YOUR FILE MANAGER  ·  FINDER, EXPLORER AND SEVEN MORE ON LINUX'));
   const wx = 56, wy = 76, ww = 600, wh = 272;
   b.push(`<g transform="translate(${wx} ${wy})"><rect width="${ww}" height="${wh}" rx="10" fill="#fbfbfa" stroke="#000" stroke-opacity=".12"/><rect width="${ww}" height="34" rx="10" fill="#f0f0ee"/><rect y="24" width="${ww}" height="10" fill="#f0f0ee"/><rect y="34" width="${ww}" height="1" fill="#000" opacity=".08"/><circle cx="18" cy="17" r="5.5" fill="#d9d9d6"/><circle cx="36" cy="17" r="5.5" fill="#d9d9d6"/><circle cx="54" cy="17" r="5.5" fill="#d9d9d6"/><text x="${ww / 2}" y="22" class="hg" font-size="13" font-weight="600" fill="${C.ink2}" text-anchor="middle">to-sort</text>`);
   const names = [...photos.map((_, i) => ['IMG_2041', 'IMG_2042', 'DSC_4473', 'IMG_2047', 'cushion', 'IMG_2051', 'wallet', 'succulent'][i] ?? `IMG_${2060 + i}`), 'notes.txt'];
@@ -181,7 +181,7 @@ function rightClick() {
   const qx = 760, qy = 66, qw = 340, qh = 292;
   css.push(window_('qa', 3, T, T));
   const q = [`<g class="qa final"><g transform="translate(${qx} ${qy})">${kase(qw, qh, 18)}${label(18, 32, 'WRANGLER · QUICK', 11, '#18191b')}${hatScreen(qw - 58, 16, 40, 26)}</g>`];
-  const inner = ['<text x="14" y="26" class="dm" font-size="12" fill="' + C.screen2 + '">WEB READY</text>'];
+  const inner = ['<text x="14" y="26" class="dm" font-size="12" fill="' + C.screen2 + '">COMPRESS FOR WEB</text>'];
   for (let i = 0; i < 24; i++) {
     const pa = ((3 + (i + 1) * 0.09) / T) * 100;
     css.push(`@keyframes qs${i}{0%,${pa.toFixed(2)}%{fill:#1b1b1b}${(pa + 0.01).toFixed(2)}%,100%{fill:${C.output}}}.qs${i}{animation:qs${i} ${T}s step-end infinite}`);

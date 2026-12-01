@@ -2,6 +2,17 @@
 
 Notable changes, newest first. Versions follow [semantic versioning](https://semver.org).
 
+## 0.1.0-alpha.7, 1 December 2026
+
+One place for each thing, again.
+
+- Names are changed on the Name screen and nowhere else. Save's "Add to name" is gone. Saving beside the originals, a file that would land on its own original counts as a name already taken, so it gets -2 (or is skipped), and Wrangler never writes over an original unless Save to is Replace.
+- "Replace" meant three things. When a name is taken, the choice is now Overwrite.
+- Find and replace only changes names in Replace. Building a name from blocks, or taking names from a list, uses each file's name as it was, so rules you set up once can't quietly change a built name.
+- A name block no longer offers its own letter case. That's set for the whole name, under the Name screen.
+- The size limit is typed in one place, beside its switch. The red line on the screen is for dragging.
+- The README, its pictures and the download page show this version.
+
 ## 0.1.0-alpha.6, 27 November 2026
 
 Wrangler on network drives again, and small fixes to Size, Format, Quality and the keys.

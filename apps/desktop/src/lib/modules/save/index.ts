@@ -18,7 +18,7 @@ const save: CoreModule = {
   dock: 'output',
   summary: r => {
     const d = r.destination;
-    return { beside: `beside, ${d.suffix || 'same name'}`, subfolder: `into ${d.folder || 'Wrangled'}/`, folder: `into ${fileName(d.folder || 'Wrangled')}`, replace: 'replaces originals' }[d.mode];
+    return { beside: 'beside originals', subfolder: `into ${d.folder || 'Wrangled'}/`, folder: `into ${fileName(d.folder || 'Wrangled')}`, replace: 'replaces originals' }[d.mode];
   },
   Details,
 };

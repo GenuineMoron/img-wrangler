@@ -55,13 +55,13 @@ impl<'a> Namer<'a> {
     /// The output name without extension.
     pub fn render(&self, cx: &NameCx) -> String {
         let r = self.rename;
-        let base = self.rules.iter().fold(cx.stem.to_string(), |acc, (re, with)| re.replace_all(&acc, with.as_str()).into_owned());
+        // Find and replace is a way of naming of its own. The other ways use the name as it was.
         let name = match r.mode {
             RenameMode::Keep => cx.stem.to_string(),
-            RenameMode::Replace => base,
-            RenameMode::Pattern => expand(&r.pattern, &base, r, cx),
+            RenameMode::Replace => self.rules.iter().fold(cx.stem.to_string(), |acc, (re, with)| re.replace_all(&acc, with.as_str()).into_owned()),
+            RenameMode::Pattern => expand(&r.pattern, cx.stem, r, cx),
             RenameMode::List => match self.list.lookup(cx.stem, cx.index) {
-                Some(new) => expand(new, &base, r, cx),
+                Some(new) => expand(new, cx.stem, r, cx),
                 None => cx.stem.to_string(),
             },
         };
@@ -287,6 +287,14 @@ mod tests {
         assert_eq!(render(&pattern("{name|slug}-{w}x{h}"), &cx("Blue Mug (Large)", 0)), "blue-mug-large-2048x1365");
         assert_eq!(render(&pattern("{folder}_{taken}"), &cx("a", 0)), "spring-catalogue_2026-10-02");
         assert_eq!(render(&pattern("{unknown}-{n}"), &cx("a", 0)), "{unknown}-1");
+    }
+
+    #[test]
+    fn find_and_replace_rules_only_apply_when_replacing() {
+        let rules = vec![Replacement { find: "DSC_".into(), with: "spring-".into(), ..Default::default() }];
+        let built = Rename { mode: RenameMode::Pattern, pattern: "{name}-x".into(), replace: rules, ..Rename::default() };
+        let cx = NameCx { stem: "DSC_1", index: 0, dims: Dims::new(1, 1), folder: "f", date: "2026-01-01", taken: None, ext: "jpg" };
+        assert_eq!(render(&built, &cx), "DSC_1-x");
     }
 
     #[test]

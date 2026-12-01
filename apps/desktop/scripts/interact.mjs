@@ -141,6 +141,27 @@ export async function interact(browser, base) {
   const higher = await limit();
   await p.mouse.up();
   check(raised > 1500 && higher > raised, 'dragging the limit past the top keeps raising it', [raised, higher]);
+  // ---- saving beside the originals: names are set on the Name screen only
+  await p.click('.output .seg button:has-text("Beside")');
+  await p.click('#more-save'); await p.waitForTimeout(300);
+  check(!(await p.locator('.popover input').count()), 'Save has no second place to change names');
+  check(await p.locator('.popover .seg button:has-text("Overwrite")').count() === 1, 'a name already taken can be numbered, skipped or overwritten');
+  await p.keyboard.press('Escape');
+
+  // ---- dark keys stay dark under the pointer, with their legends readable
+  for (const el of await p.$$('.key--dark')) {
+    if (!(await el.isVisible()) || (await el.isDisabled())) continue;
+    await el.hover();
+    const look = await el.evaluate(e => {
+      const lum = ([r, g, b]) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      const s = getComputedStyle(e);
+      // The key's face is the gradient under its grain: the mean of its colours.
+      const stops = [...s.backgroundImage.matchAll(/rgba?\(([^)]+)\)/g)].map(m => m[1].split(',').slice(0, 3).map(Number));
+      const face = stops.length ? stops.map(lum).reduce((a, b) => a + b, 0) / stops.length : lum(s.backgroundColor.match(/[\d.]+/g).map(Number));
+      return { name: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24), face, text: lum(s.color.match(/[\d.]+/g).map(Number)) };
+    });
+    check(look.face < 0.4 && look.text - look.face > 0.4, `"${look.name}" stays dark under the pointer, its legend readable`, { face: look.face.toFixed(2), text: look.text.toFixed(2) });
+  }
   await p.close();
   return { count, failed };
 }

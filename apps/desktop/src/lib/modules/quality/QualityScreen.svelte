@@ -1,12 +1,13 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-or-later
   The bars are the looks, each as tall as the file it would make for the selected image. Press a
-  bar to choose it. With the size limit on, drag the red line to set it, or press its label to
-  type one. Dragging past the top keeps raising the limit, and the chart grows to fit. -->
+  bar to choose it. With the size limit on, drag the red line to set it. Dragging past the top
+  keeps raising the limit, and the chart grows to fit. The limit is typed beside its switch,
+  under the screen, so it's typed in one place. -->
 <script lang="ts">
   import { batch } from '$lib/state/batch.svelte';
   import { catalog } from '$lib/state/catalog.svelte';
   import { recipe } from '$lib/state/recipe.svelte';
-  import { kbText, LOOKS, parseKb, roundKb } from './index';
+  import { kbText, LOOKS, roundKb } from './index';
 
   const H = 60;
   const q = $derived(recipe.value!.quality);
@@ -32,22 +33,7 @@
   const here = $derived(item ? batch.outBytes(item) : null);
 
   let chart: HTMLDivElement;
-  let typing = $state(false);
-  let field: HTMLInputElement | undefined = $state();
-
-  function startTyping() {
-    typing = true;
-    queueMicrotask(() => { field?.focus(); field?.select(); });
-  }
-  function finish(apply: boolean) {
-    if (!typing) return;
-    const kb = parseKb(field?.value ?? '');
-    if (apply && kb) q.max_kb = kb;
-    typing = false;
-  }
-
   function drag(e: PointerEvent) {
-    if (typing) return;
     const el = e.currentTarget as HTMLElement;
     el.focus();
     el.setPointerCapture(e.pointerId);
@@ -76,16 +62,12 @@
     };
     const move = (ev: Event) => set(ev as PointerEvent);
     el.addEventListener('pointermove', move);
-    // A press without a drag, on the label: type the limit instead.
-    el.addEventListener('pointerup', ev => {
+    el.addEventListener('pointerup', () => {
       el.removeEventListener('pointermove', move);
       held = null;
-      if (!moved && (ev.target as Element).closest('.limit__label')) startTyping();
     }, { once: true });
   }
   function limitKey(e: KeyboardEvent) {
-    if (typing) return;
-    if (e.key === 'Enter') { e.preventDefault(); startTyping(); return; }
     const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1, PageUp: 10, PageDown: -10 }[e.key];
     if (!d || q.max_kb == null) return;
     e.preventDefault();
@@ -111,15 +93,10 @@
       </button>
     {/each}
     {#if q.max_kb != null && !lossless}
-      <span class="limit" data-overlay role="slider" tabindex="0" aria-orientation="vertical" aria-label="Size limit. Drag it, use the arrow keys, or press Enter to type"
+      <span class="limit" data-overlay role="slider" tabindex="0" aria-orientation="vertical" aria-label="Size limit. Drag it or use the arrow keys. Type it under the screen"
         aria-valuemin="10" aria-valuemax="1000000" aria-valuenow={q.max_kb} aria-valuetext={kbText(q.max_kb)}
         style:bottom="calc(16px + {h(q.max_kb)}px)" onpointerdown={drag} onkeydown={limitKey}>
-        {#if typing}
-          <span class="limit__label">max <input bind:this={field} inputmode="decimal" value={kbText(q.max_kb)} aria-label="Size limit, like 400 KB or 1.5 MB. Enter to apply"
-            onkeydown={e => { e.stopPropagation(); if (e.key === 'Enter') finish(true); if (e.key === 'Escape') finish(false); }} onblur={() => finish(true)} onpointerdown={e => e.stopPropagation()} /></span>
-        {:else}
-          <span class="limit__label" title="Press to type a limit">max {kbText(q.max_kb)}</span>
-        {/if}
+          <span class="limit__label">max {kbText(q.max_kb)}</span>
       </span>
     {/if}
   </div>
@@ -150,8 +127,7 @@
   }
   .limit { position: absolute; left: -4px; right: -4px; height: 9px; margin-bottom: -4px; cursor: ns-resize; touch-action: none; z-index: 2; }
   .limit::before { content: ''; position: absolute; left: 0; right: 0; top: 4px; border-top: 1px dashed var(--status-alarm); }
-  .limit__label { position: absolute; left: 0; top: -12px; font-size: 10.5px; color: var(--status-alarm); background: var(--surface-screen); padding: 0 3px; cursor: text; white-space: nowrap; }
-  .limit__label input { all: unset; width: 7ch; font: inherit; color: var(--screen-1); box-shadow: 0 1px 0 var(--status-alarm); -webkit-user-select: text; user-select: text; }
+  .limit__label { position: absolute; left: 0; top: -12px; font-size: 10.5px; color: var(--status-alarm); background: var(--surface-screen); padding: 0 3px; cursor: ns-resize; white-space: nowrap; }
   .limit:hover::before, .limit:focus-visible::before { border-top-style: solid; }
   .limit:focus-visible { outline: none; }
   .limit:focus-visible .limit__label { outline: var(--focus-on-screen); }

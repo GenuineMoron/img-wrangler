@@ -87,7 +87,7 @@
 .seg > button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-width: 0; padding: 0 var(--sp-1) 1px; border: 0; background: none; cursor: pointer;
   font: 600 var(--fs-key)/1 var(--font-ui); letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; color: var(--ink-2); border-radius: calc(var(--r-key) - 2px);
   transition: color var(--dur-latch) var(--ease-out); }
-.seg > button:hover { color: var(--ink-1); }
+.seg > button:hover:not([aria-checked="true"]) { color: var(--ink-1); }
 .seg > button[aria-checked="true"] { color: var(--on-accent); }
 .seg > button:disabled { cursor: default; opacity: .45; }
 .seg > button:focus-visible { outline: var(--focus); outline-offset: 1px; }

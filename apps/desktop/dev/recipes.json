@@ -14,8 +14,7 @@
           "folder": "Wrangled",
           "keep_dates": false,
           "mode": "subfolder",
-          "on_conflict": "number",
-          "suffix": "-web"
+          "on_conflict": "number"
         },
         "format": {
           "auto": false,
@@ -79,8 +78,7 @@
           "folder": "Wrangled",
           "keep_dates": false,
           "mode": "replace",
-          "on_conflict": "number",
-          "suffix": "-web"
+          "on_conflict": "number"
         },
         "format": {
           "auto": false,
@@ -144,8 +142,7 @@
           "folder": "Wrangled",
           "keep_dates": false,
           "mode": "subfolder",
-          "on_conflict": "number",
-          "suffix": "-web"
+          "on_conflict": "number"
         },
         "format": {
           "auto": false,
@@ -209,8 +206,7 @@
           "folder": "Wrangled",
           "keep_dates": false,
           "mode": "subfolder",
-          "on_conflict": "number",
-          "suffix": "-web"
+          "on_conflict": "number"
         },
         "format": {
           "auto": false,
@@ -274,8 +270,7 @@
           "folder": "Wrangled",
           "keep_dates": false,
           "mode": "subfolder",
-          "on_conflict": "number",
-          "suffix": "-web"
+          "on_conflict": "number"
         },
         "format": {
           "auto": false,
@@ -339,8 +334,7 @@
           "folder": "Wrangled",
           "keep_dates": false,
           "mode": "subfolder",
-          "on_conflict": "number",
-          "suffix": "-web"
+          "on_conflict": "number"
         },
         "format": {
           "auto": false,
@@ -404,8 +398,7 @@
           "folder": "Wrangled",
           "keep_dates": false,
           "mode": "subfolder",
-          "on_conflict": "number",
-          "suffix": "-web"
+          "on_conflict": "number"
         },
         "format": {
           "auto": false,
@@ -469,8 +462,7 @@
           "folder": "Wrangled",
           "keep_dates": false,
           "mode": "subfolder",
-          "on_conflict": "number",
-          "suffix": "-web"
+          "on_conflict": "number"
         },
         "format": {
           "auto": false,
@@ -537,8 +529,7 @@
           "folder": "Wrangled",
           "keep_dates": false,
           "mode": "subfolder",
-          "on_conflict": "number",
-          "suffix": "-web"
+          "on_conflict": "number"
         },
         "format": {
           "auto": false,
@@ -599,8 +590,7 @@
       "folder": "Wrangled",
       "keep_dates": false,
       "mode": "subfolder",
-      "on_conflict": "number",
-      "suffix": "-web"
+      "on_conflict": "number"
     },
     "format": {
       "auto": false,
