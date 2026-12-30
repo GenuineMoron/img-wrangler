@@ -24,7 +24,7 @@ jpeg-decoder = { version = "0.3", default-features = false }
 avif-decode = { version = "3", default-features = false }
 avif-parse = "2"
 jxl-oxide = { version = "0.12", features = ["image"] }
-resvg = "0.50"
+resvg = "0.51"
 fast_image_resize = "6"
 mozjpeg = "0.10"
 webp = { version = "0.3", default-features = false }
@@ -39,18 +39,18 @@ moxcms = "0.9"
 kamadak-exif = "0.6"
 img-parts = "0.4"
 blake3 = "1"
-walkdir = "2"
+walkdir = "3"
 natord = "1"
 globset = "0.4"
 regex = "1"
 deunicode = "1"
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
-dirs = "6"
-toml = "0.9"
+dirs = "7"
+toml = "1.2"
 uuid = { version = "1", features = ["v4", "serde"] }
-parking_lot = "0.12"
+parking_lot = "0.13"
 ts-rs = { version = "12", optional = true, features = ["serde-compat"] }
-libheif-rs = { version = "2", optional = true }
+libheif-rs = { version = "3", optional = true }
 
 [dev-dependencies]
 tempfile = "3"
